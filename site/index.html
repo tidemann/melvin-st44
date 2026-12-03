@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Melvin – DAMP badstue, Porsgrunn</title>
+<meta name="description" content="Velkommen til Melvin, DAMP-badstua på Porsgrunn Gjestebrygge. Gi oss en Google-anmeldelse eller book neste badstue.">
+<meta name="theme-color" content="#362717">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preload" href="fonts/public-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="topbar">
+    <a class="logo" href="https://dampsauna.no" aria-label="DAMP – dampsauna.no"><img src="img/damp-logo-hvit.png" alt="DAMP" width="240" height="177"></a>
+    <div class="lang" role="group" aria-label="Språk / Language">
+      <button type="button" data-set-lang="en" lang="en" aria-pressed="false" aria-label="English">EN</button>
+      <button type="button" data-set-lang="nb" lang="nb" aria-pressed="true" aria-label="Norsk">NO</button>
+    </div>
+  </div>
+  <div>
+    <h1 data-i18n="title">Velkommen til Melvin!</h1>
+    <p class="place" data-i18n="place">Porsgrunn Gjestebrygge · Strandpromenaden</p>
+  </div>
+</header>
+<svg class="wave" viewBox="0 0 390 34" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 18 C 65 2, 130 2, 195 16 S 325 32, 390 12 L390 34 L0 34 Z"/></svg>
+
+<main>
+  <p class="intro" id="intro">Håper du får en <strong>dampende deilig</strong> stund! Likte du det? En anmeldelse hjelper oss masse.</p>
+
+  <ul class="actions">
+    <li class="wide">
+      <a class="btn btn-review" id="review" href="https://search.google.com/local/writereview?placeid=ChIJW8hiOgAhR0YRJQMD9MhyCaQ" rel="noopener">
+        <span class="stars" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>
+        </span>
+        <span class="label" data-i18n="review">Gi oss en Google-anmeldelse</span>
+      </a>
+    </li>
+    <li class="wide">
+      <a class="btn btn-book" id="book" href="https://booking.dampsauna.no/" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16v13H4zM4 11h16M8 3v4M16 3v4"/></svg>
+        <span data-i18n="book">Book neste badstue</span>
+      </a>
+    </li>
+    <li>
+      <a class="btn" id="instagram" href="https://www.instagram.com/damptelemark/" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>
+        <span>Instagram</span>
+      </a>
+    </li>
+    <li>
+      <a class="btn" id="facebook" href="https://www.facebook.com/p/Damp-Telemark-61574838457727/" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg>
+        <span>Facebook</span>
+      </a>
+    </li>
+  </ul>
+
+  <p class="foot"><span data-i18n="follow">Følg oss på @damptelemark</span> · <a href="https://dampsauna.no">dampsauna.no</a></p>
+</main>
+</body>
+</html>

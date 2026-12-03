@@ -1,0 +1,37 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: HTML check
+        run: npm run lint
+      - name: unit tests (language, booking date)
+        run: npm test
+      - name: install browser
+        run: npx playwright install --with-deps chromium
+      - name: browser smoke test (320/390 px, NO/EN, links, no-JS, axe WCAG 2.2 AA)
+        run: SHOTS=shots npm run e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: shots/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: melvin-site
+          path: site/
