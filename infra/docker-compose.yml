@@ -1,0 +1,23 @@
+# Deploy unit for melvin.st44.no, same pattern as ibs-st44 and pt-st44.
+#
+# The image is supplied by the deploy workflow (deploy-workflows@v1), which
+# renders ${IMAGE} below into this file before sending it to the server. It is
+# always a commit-SHA tag, never `latest`. Rolling back: DEPLOY.md.
+#
+# Pinned explicitly, so the project is not named after the `infra` directory.
+name: melvin-st44
+
+services:
+  melvin-st44:
+    image: ${IMAGE:?IMAGE must be set — the deploy workflow renders it}
+    container_name: melvin-st44
+    restart: unless-stopped
+    # Deliberately no `ports:`. nginx terminates TLS for melvin.st44.no and
+    # reaches this container at http://melvin-st44:8080 over the shared network.
+    # No volumes, no env file: the page is static and keeps no data.
+    networks:
+      - st44_default
+
+networks:
+  st44_default:
+    external: true

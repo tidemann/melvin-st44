@@ -3,6 +3,7 @@
 // that every asset loads from the same origin (no font/CDN/tracking calls), and WCAG 2.2 AA (axe).
 //
 //   node test/e2e.mjs              (SHOTS=dir also saves 390 px screenshots, NO and EN)
+//   BASE_URL=http://127.0.0.1:8080/ node test/e2e.mjs   (tests a running container instead)
 import { chromium } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
 import assert from "node:assert/strict";
@@ -21,8 +22,8 @@ const COPY = {
   en: { h1: "Welcome to Melvin!", review: "Leave us a Google review", book: "Book your next sauna", strong: "steamy, lovely", title: "Melvin – DAMP sauna, Porsgrunn" },
 };
 
-const server = await serve(0);
-const BASE = "http://127.0.0.1:" + server.address().port + "/";
+const server = process.env.BASE_URL ? null : await serve(0);
+const BASE = process.env.BASE_URL || "http://127.0.0.1:" + server.address().port + "/";
 const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
 let failed = 0;
 const step = async (name, fn) => {
@@ -152,7 +153,7 @@ try {
   });
 } finally {
   await browser.close();
-  server.close();
+  server?.close();
 }
 if (failed) {
   console.log(failed + " step(s) failed");
