@@ -9,7 +9,7 @@ ST-3323. Do not redesign here; change the design on a task first.
 
 ## What is deployed
 
-`site/` **is** the built folder. There is no build step: nginx serves the files as they are.
+`site/` **is** the built folder. There is no build step: the container serves the files as they are.
 
 | File | What it is |
 |---|---|
@@ -34,21 +34,13 @@ SHOTS=shots npm run e2e   # also saves 390 px screenshots
 npm run serve   # http://127.0.0.1:8080/
 ```
 
-CI (`.github/workflows/check.yml`) runs all of it and uploads `site/` and the screenshots.
+CI (`.github/workflows/check.yml`) runs all of it, then builds the image and runs the same browser test against the container.
 
-## Deploy (Bob, on spzmf)
+## Deploy
 
-Fetch `site/` from a given commit into the web root (the repo is public, no token needed):
-
-```
-mkdir -p /srv/melvin-st44 && curl -fsSL https://codeload.github.com/tidemann/melvin-st44/tar.gz/<commit> | tar -xz -C /srv/melvin-st44 --strip-components=2 melvin-st44-<commit>/site
-```
-
-The nginx server block for `melvin.st44.no` needs only `root` on that folder and
-`index index.html;`. Suggested cache rule: `Cache-Control: no-cache` for `index.html` and `app.js`
-(so the date and text are fresh), long cache for `fonts/` and `img/`.
-
-Undo: run the same command with the previous commit.
+A small container (nginx-unprivileged on port 8080, `Dockerfile`, `infra/`), built and deployed by
+the `Deploy` workflow after every green `check` on `main`, like ibs-st44. Host setup, cache
+rules and rollback: [DEPLOY.md](DEPLOY.md).
 
 ## Open points
 

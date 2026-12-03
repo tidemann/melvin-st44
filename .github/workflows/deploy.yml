@@ -1,0 +1,34 @@
+name: Deploy
+
+# Every push to main whose `check` run is green builds
+# ghcr.io/tidemann/melvin-st44:<commit sha>, deploys it through
+# /srv/apps/melvin-st44/deploy.sh (gated on http://melvin-st44:8080/healthz) and
+# then checks https://melvin.st44.no/healthz. A red or cancelled check deploys
+# nothing. If main has moved on since the tested commit, this run skips: the
+# newer commit's own check run deploys it, so an untested commit is never deployed.
+#
+# Off until the host is ready: set the repository variable MELVIN_DEPLOY=on
+# (Settings → Secrets and variables → Actions → Variables).
+on:
+  workflow_run:
+    workflows: [check]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  deploy:
+    if: >-
+      vars.MELVIN_DEPLOY == 'on' && (github.event_name == 'workflow_dispatch' || (
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.head_sha == github.sha))
+    uses: tidemann/deploy-workflows/.github/workflows/build-and-deploy.yml@v1
+    with:
+      app-name: melvin-st44
+      site-host: melvin.st44.no
+    secrets: inherit

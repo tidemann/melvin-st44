@@ -35,3 +35,44 @@ jobs:
         with:
           name: melvin-site
           path: site/
+
+  container:
+    # The image that the Deploy workflow ships: build it, run it as on spzmf,
+    # check the health gate and cache headers, then run the browser test against it.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: build image
+        run: docker build -t melvin-st44:ci .
+      - name: run container and wait for healthy
+        run: |
+          docker network create st44_default
+          docker run -d --name melvin-st44 --network st44_default -p 8080:8080 melvin-st44:ci
+          for i in $(seq 1 30); do
+            [ "$(docker inspect -f '{{.State.Health.Status}}' melvin-st44)" = healthy ] && break
+            sleep 2
+          done
+          docker inspect -f '{{.State.Health.Status}}' melvin-st44 | grep -qx healthy
+          # the same call as the health gate in deploy.sh on spzmf
+          docker exec melvin-st44 sh -c "wget -qO- 'http://melvin-st44:8080/healthz'" | grep -qx ok
+          [ "$(docker exec melvin-st44 id -u)" != 0 ]
+      - name: headers (no-cache for the page and app.js, 7 days for img/fonts)
+        run: |
+          h() { curl -fsSI "http://127.0.0.1:8080$1" | tr -d '\r' | grep -i '^cache-control:'; }
+          h / | grep -qi 'no-cache'
+          h /app.js | grep -qi 'no-cache'
+          h /img/melvin.jpg | grep -qi 'max-age=604800'
+          h /healthz | grep -qi 'no-store'
+          curl -fsSI http://127.0.0.1:8080/app.js | tr -d '\r' | grep -qi '^content-type: .*javascript'
+          [ "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/nope)" = 404 ]
+      - name: install browser
+        run: npx playwright install --with-deps chromium
+      - name: browser test against the container
+        run: BASE_URL=http://127.0.0.1:8080/ npm run e2e
+      - if: failure()
+        run: docker logs melvin-st44
